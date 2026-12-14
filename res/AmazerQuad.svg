@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="223.5mm" height="128.5mm" viewBox="0 0 223.5 128.5">
+<rect width="223.5" height="128.5" fill="#1f2630"/>
+<rect x="0.3" y="0.3" width="222.9" height="127.9" fill="none" stroke="#4a5560"/>
+<text x="111.75" y="4.73" font-family="Arial, sans-serif" font-size="4" fill="#f0f0f0" text-anchor="middle" font-weight="bold">AmazerQuad</text>
+<text x="20.32" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Tune</text>
+<text x="44.02" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Fine</text>
+<text x="67.73" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Level</text>
+<text x="108.36" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Voice</text>
+<text x="152.39" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Section</text>
+<text x="179.48" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Poly Pitch</text>
+<text x="199.80" y="6.09" font-family="Arial, sans-serif" font-size="2.0" fill="#d7dde2" text-anchor="middle">Poly Gate</text>
+<text x="18.62" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Sel 1</text>
+<text x="36.57" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Sel 2</text>
+<text x="54.52" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Sel 3</text>
+<text x="72.47" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Sw</text>
+<text x="90.42" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K1</text>
+<text x="108.36" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K2</text>
+<text x="126.31" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K3</text>
+<text x="144.26" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K4</text>
+<text x="162.21" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K5</text>
+<text x="180.15" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K6</text>
+<text x="198.10" y="27.73" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">K7</text>
+<text x="208.26" y="30.43" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Main L</text>
+<text x="208.26" y="43.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Main R</text>
+<text x="208.26" y="56.13" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Chor L</text>
+<text x="208.26" y="68.98" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Chor R</text>
+<text x="208.26" y="81.83" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Delay L</text>
+<text x="208.26" y="94.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Delay R</text>
+<text x="208.26" y="107.53" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Rev L</text>
+<text x="208.26" y="120.38" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Rev R</text>
+<text x="4.06" y="57.15" font-family="Arial, sans-serif" font-size="2.6" fill="#f0f0f0" text-anchor="middle" font-weight="bold">1</text>
+<text x="23.70" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Pitch</text>
+<text x="44.02" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Gate</text>
+<text x="64.34" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">F1 CV</text>
+<text x="84.66" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Drive CV</text>
+<text x="104.98" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Wave CV</text>
+<text x="125.30" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 1</text>
+<text x="145.61" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 2</text>
+<text x="165.93" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 3</text>
+<text x="186.25" y="47.68" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Out</text>
+<text x="4.06" y="75.75" font-family="Arial, sans-serif" font-size="2.6" fill="#f0f0f0" text-anchor="middle" font-weight="bold">2</text>
+<text x="23.70" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Pitch</text>
+<text x="44.02" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Gate</text>
+<text x="64.34" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">F1 CV</text>
+<text x="84.66" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Drive CV</text>
+<text x="104.98" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Wave CV</text>
+<text x="125.30" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 1</text>
+<text x="145.61" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 2</text>
+<text x="165.93" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 3</text>
+<text x="186.25" y="66.28" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Out</text>
+<text x="4.06" y="94.35" font-family="Arial, sans-serif" font-size="2.6" fill="#f0f0f0" text-anchor="middle" font-weight="bold">3</text>
+<text x="23.70" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Pitch</text>
+<text x="44.02" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Gate</text>
+<text x="64.34" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">F1 CV</text>
+<text x="84.66" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Drive CV</text>
+<text x="104.98" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Wave CV</text>
+<text x="125.30" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 1</text>
+<text x="145.61" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 2</text>
+<text x="165.93" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 3</text>
+<text x="186.25" y="84.88" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Out</text>
+<text x="4.06" y="112.94" font-family="Arial, sans-serif" font-size="2.6" fill="#f0f0f0" text-anchor="middle" font-weight="bold">4</text>
+<text x="23.70" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Pitch</text>
+<text x="44.02" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Gate</text>
+<text x="64.34" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">F1 CV</text>
+<text x="84.66" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Drive CV</text>
+<text x="104.98" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Wave CV</text>
+<text x="125.30" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 1</text>
+<text x="145.61" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 2</text>
+<text x="165.93" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Assign 3</text>
+<text x="186.25" y="103.48" font-family="Arial, sans-serif" font-size="1.9" fill="#d7dde2" text-anchor="middle">Out</text>
+</svg>

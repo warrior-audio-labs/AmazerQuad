@@ -1,0 +1,27 @@
+{
+  "slug": "AmazerQuad",
+  "name": "AmazerQuad",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/AmazerQuad",
+  "manualUrl": "https://github.com/warrior-audio-labs/AmazerQuad",
+  "sourceUrl": "https://github.com/warrior-audio-labs/AmazerQuad",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "AmazerQuad",
+      "name": "AmazerQuad",
+      "description": "Accessible four-voice analog-style synthesizer with morphing oscillators, sub-oscillators, dual filters, overdrive, and deep per-voice modulation for RackAccess.",
+      "tags": [
+        "Oscillator",
+        "Filter",
+        "Utility"
+      ]
+    }
+  ]
+}
