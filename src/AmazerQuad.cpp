@@ -1631,10 +1631,9 @@ struct AmazerQuadWidget : ModuleWidget {
 		addInput(createInputCentered<PJ301MPort>(Vec(530.f, 40.f), module, AmazerQuad::POLY_PITCH_INPUT));
 		addInput(createInputCentered<PJ301MPort>(Vec(590.f, 40.f), module, AmazerQuad::POLY_GATE_INPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 70.f), module, AmazerQuad::MAIN_LEFT_OUTPUT));
-
-		// Editor band y=105 (pool slots SEL1..3, SW1, K1..7)
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(55.f, 105.f), module, AmazerQuad::EDITOR_SELECT_1_PARAM));
+
+		// Editor band y=105 (pool slots SEL1..3, SW1, K1..7), then grouped outputs y=148
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(108.f, 105.f), module, AmazerQuad::EDITOR_SELECT_2_PARAM));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(161.f, 105.f), module, AmazerQuad::EDITOR_SELECT_3_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(214.f, 105.f), module, AmazerQuad::EDITOR_SWITCH_1_PARAM));
@@ -1645,52 +1644,53 @@ struct AmazerQuadWidget : ModuleWidget {
 		addParam(createParamCentered<RoundBlackKnob>(Vec(479.f, 105.f), module, AmazerQuad::EDITOR_KNOB_5_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(532.f, 105.f), module, AmazerQuad::EDITOR_KNOB_6_PARAM));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(585.f, 105.f), module, AmazerQuad::EDITOR_KNOB_7_PARAM));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(70.f, 148.f), module, AmazerQuad::MAIN_LEFT_OUTPUT));
 
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 108.f), module, AmazerQuad::MAIN_RIGHT_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 146.f), module, AmazerQuad::CHORUS_SEND_LEFT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(144.f, 148.f), module, AmazerQuad::MAIN_RIGHT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(218.f, 148.f), module, AmazerQuad::CHORUS_SEND_LEFT_OUTPUT));
 
-		// Jack block (voices 1-4) + right output strip, in (y,x) creation order
-		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 165.f), module, AmazerQuad::OSC1_PITCH_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 165.f), module, AmazerQuad::OSC1_GATE_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 165.f), module, AmazerQuad::OSC1_F1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 165.f), module, AmazerQuad::OSC1_DRIVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 165.f), module, AmazerQuad::OSC1_WAVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 165.f), module, AmazerQuad::OSC1_ASSIGN1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 165.f), module, AmazerQuad::OSC1_ASSIGN2_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 165.f), module, AmazerQuad::OSC1_ASSIGN3_CV_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 165.f), module, AmazerQuad::OSC1_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 184.f), module, AmazerQuad::CHORUS_SEND_RIGHT_OUTPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 220.f), module, AmazerQuad::OSC2_PITCH_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 220.f), module, AmazerQuad::OSC2_GATE_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 220.f), module, AmazerQuad::OSC2_F1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 220.f), module, AmazerQuad::OSC2_DRIVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 220.f), module, AmazerQuad::OSC2_WAVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 220.f), module, AmazerQuad::OSC2_ASSIGN1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 220.f), module, AmazerQuad::OSC2_ASSIGN2_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 220.f), module, AmazerQuad::OSC2_ASSIGN3_CV_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 220.f), module, AmazerQuad::OSC2_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 222.f), module, AmazerQuad::DELAY_SEND_LEFT_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 260.f), module, AmazerQuad::DELAY_SEND_RIGHT_OUTPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 275.f), module, AmazerQuad::OSC3_PITCH_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 275.f), module, AmazerQuad::OSC3_GATE_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 275.f), module, AmazerQuad::OSC3_F1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 275.f), module, AmazerQuad::OSC3_DRIVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 275.f), module, AmazerQuad::OSC3_WAVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 275.f), module, AmazerQuad::OSC3_ASSIGN1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 275.f), module, AmazerQuad::OSC3_ASSIGN2_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 275.f), module, AmazerQuad::OSC3_ASSIGN3_CV_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 275.f), module, AmazerQuad::OSC3_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 298.f), module, AmazerQuad::REVERB_SEND_LEFT_OUTPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 330.f), module, AmazerQuad::OSC4_PITCH_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 330.f), module, AmazerQuad::OSC4_GATE_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 330.f), module, AmazerQuad::OSC4_F1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 330.f), module, AmazerQuad::OSC4_DRIVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 330.f), module, AmazerQuad::OSC4_WAVE_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 330.f), module, AmazerQuad::OSC4_ASSIGN1_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 330.f), module, AmazerQuad::OSC4_ASSIGN2_CV_INPUT));
-		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 330.f), module, AmazerQuad::OSC4_ASSIGN3_CV_INPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 330.f), module, AmazerQuad::OSC4_OUTPUT));
-		addOutput(createOutputCentered<PJ301MPort>(Vec(615.f, 336.f), module, AmazerQuad::REVERB_SEND_RIGHT_OUTPUT));
+		// Voice jack rows y=195/245/295/345 (creation order = panel order)
+		addOutput(createOutputCentered<PJ301MPort>(Vec(292.f, 148.f), module, AmazerQuad::CHORUS_SEND_RIGHT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(366.f, 148.f), module, AmazerQuad::DELAY_SEND_LEFT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(440.f, 148.f), module, AmazerQuad::DELAY_SEND_RIGHT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(514.f, 148.f), module, AmazerQuad::REVERB_SEND_LEFT_OUTPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(588.f, 148.f), module, AmazerQuad::REVERB_SEND_RIGHT_OUTPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 195.f), module, AmazerQuad::OSC1_PITCH_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 195.f), module, AmazerQuad::OSC1_GATE_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 195.f), module, AmazerQuad::OSC1_F1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 195.f), module, AmazerQuad::OSC1_DRIVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 195.f), module, AmazerQuad::OSC1_WAVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 195.f), module, AmazerQuad::OSC1_ASSIGN1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 195.f), module, AmazerQuad::OSC1_ASSIGN2_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 195.f), module, AmazerQuad::OSC1_ASSIGN3_CV_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 195.f), module, AmazerQuad::OSC1_OUTPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 245.f), module, AmazerQuad::OSC2_PITCH_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 245.f), module, AmazerQuad::OSC2_GATE_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 245.f), module, AmazerQuad::OSC2_F1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 245.f), module, AmazerQuad::OSC2_DRIVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 245.f), module, AmazerQuad::OSC2_WAVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 245.f), module, AmazerQuad::OSC2_ASSIGN1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 245.f), module, AmazerQuad::OSC2_ASSIGN2_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 245.f), module, AmazerQuad::OSC2_ASSIGN3_CV_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 245.f), module, AmazerQuad::OSC2_OUTPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 295.f), module, AmazerQuad::OSC3_PITCH_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 295.f), module, AmazerQuad::OSC3_GATE_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 295.f), module, AmazerQuad::OSC3_F1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 295.f), module, AmazerQuad::OSC3_DRIVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 295.f), module, AmazerQuad::OSC3_WAVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 295.f), module, AmazerQuad::OSC3_ASSIGN1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 295.f), module, AmazerQuad::OSC3_ASSIGN2_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 295.f), module, AmazerQuad::OSC3_ASSIGN3_CV_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 295.f), module, AmazerQuad::OSC3_OUTPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(70.f, 345.f), module, AmazerQuad::OSC4_PITCH_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(130.f, 345.f), module, AmazerQuad::OSC4_GATE_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(190.f, 345.f), module, AmazerQuad::OSC4_F1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(250.f, 345.f), module, AmazerQuad::OSC4_DRIVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(310.f, 345.f), module, AmazerQuad::OSC4_WAVE_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(370.f, 345.f), module, AmazerQuad::OSC4_ASSIGN1_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(430.f, 345.f), module, AmazerQuad::OSC4_ASSIGN2_CV_INPUT));
+		addInput(createInputCentered<PJ301MPort>(Vec(490.f, 345.f), module, AmazerQuad::OSC4_ASSIGN3_CV_INPUT));
+		addOutput(createOutputCentered<PJ301MPort>(Vec(550.f, 345.f), module, AmazerQuad::OSC4_OUTPUT));
 	}
 
 	void step() override {

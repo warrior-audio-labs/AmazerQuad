@@ -25,15 +25,15 @@ for x, lab in [(60, "Tune"), (130, "Fine"), (200, "Level"), (320, "Voice"), (450
 for i, lab in enumerate(["Sel 1", "Sel 2", "Sel 3", "Sw", "K1", "K2", "K3", "K4", "K5", "K6", "K7"]):
     parts.append(text(55 + i * 53, 82, lab, size=1.9))
 
-# Right output strip labels below each jack.
-for y, lab in [(70, "Main L"), (108, "Main R"), (146, "Chor L"), (184, "Chor R"),
-               (222, "Delay L"), (260, "Delay R"), (298, "Rev L"), (336, "Rev R")]:
-    parts.append(text(615, y + 20, lab, size=1.9))
+# Grouped output band labels above each jack (y=148 band).
+for i, lab in enumerate(["Main L", "Main R", "Chor L", "Chor R",
+                         "Delay L", "Delay R", "Rev L", "Rev R"]):
+    parts.append(text(70 + i * 74, 130, lab, size=1.9))
 
 # Jack block labels above each row + voice numbers.
 JACKS = [(70, "Pitch"), (130, "Gate"), (190, "F1 CV"), (250, "Drive CV"), (310, "Wave CV"),
          (370, "Assign 1"), (430, "Assign 2"), (490, "Assign 3"), (550, "Out")]
-for v, y in enumerate([165, 220, 275, 330], 1):
+for v, y in enumerate([195, 245, 295, 345], 1):
     parts.append(text(12, y + 4, str(v), size=2.6, bold=True, fill="#f0f0f0"))
     for x, lab in JACKS:
         parts.append(text(x, y - 24, lab, size=1.9))
