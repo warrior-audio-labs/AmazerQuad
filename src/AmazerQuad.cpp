@@ -532,8 +532,89 @@ struct AmazerQuad : Module {
 		else { mn = 0.01f; mx = 100.f; }
 	}
 
+	static std::string aqFieldLabel(int field, int kind, int slot) {
+		switch (field) {
+			case F_WAVE: return "Oscillator waveform";
+			case F_SUB: return "Sub oscillator";
+			case F_PW: return "Pulse width";
+			case F_TUNE: return "Tune semitones";
+			case F_FINE: return "Fine tune cents";
+			case F_DETUNE: return "Detune hertz";
+			case F_LEVEL: return "Oscillator level";
+			case F_PWM_RATE: return "PWM rate";
+			case F_PWM_DEPTH: return "PWM depth";
+			case F_KEYTRACK: return "Keytrack";
+			case F_NOISE_LEVEL: return "Noise level";
+			case F_NOISE_FADE_A: return "Noise fade attack";
+			case F_NOISE_FADE_D: return "Noise fade decay";
+			case F_SYNC: return "Oscillator sync";
+			case F_AM: return "AM depth";
+			case F_F1_FREQ: return "Filter 1 frequency";
+			case F_F1_RES: return "Filter 1 resonance";
+			case F_F1_KEYTRACK: return "Filter 1 keytrack";
+			case F_DRIVE: return "Drive";
+			case F_F2_FREQ: return "Filter 2 frequency";
+			case F_F2_RES: return "Filter 2 resonance";
+			case F_F2_KEYTRACK: return "Filter 2 keytrack";
+			case F_F2_MODE: return "Filter 2 mode";
+			case F_AMP_A: return "Amp attack";
+			case F_AMP_D: return "Amp decay";
+			case F_AMP_S: return "Amp sustain";
+			case F_AMP_R: return "Amp release";
+			case F_ENV1_A: return "Envelope 1 attack";
+			case F_ENV1_D: return "Envelope 1 decay";
+			case F_ENV1_S: return "Envelope 1 sustain";
+			case F_ENV1_R: return "Envelope 1 release";
+			case F_ENV1_DEST: return "Envelope 1 destination";
+			case F_ENV1_AMOUNT: return "Envelope 1 amount";
+			case F_ENV2_A: return "Envelope 2 attack";
+			case F_ENV2_D: return "Envelope 2 decay";
+			case F_ENV2_S: return "Envelope 2 sustain";
+			case F_ENV2_R: return "Envelope 2 release";
+			case F_ENV2_DEST: return "Envelope 2 destination";
+			case F_ENV2_AMOUNT: return "Envelope 2 amount";
+			case F_LFO1_RATE: return "LFO 1 rate";
+			case F_LFO1_WAVE: return "LFO 1 waveform";
+			case F_LFO1_DEST: return "LFO 1 destination";
+			case F_LFO1_AMOUNT: return "LFO 1 amount";
+			case F_LFO1_FADE: return "LFO 1 fade";
+			case F_LFO2_RATE: return "LFO 2 rate";
+			case F_LFO2_WAVE: return "LFO 2 waveform";
+			case F_LFO2_DEST: return "LFO 2 destination";
+			case F_LFO2_AMOUNT: return "LFO 2 amount";
+			case F_LFO2_FADE: return "LFO 2 fade";
+			case F_VIB_RATE: return "Vibrato rate";
+			case F_VIB_DEPTH: return "Vibrato depth";
+			case F_VIB_ENVA: return "Vibrato envelope attack";
+			case F_VIB_ENVD: return "Vibrato envelope decay";
+			case F_AUTOBEND_DEPTH: return "Auto-bend depth";
+			case F_AUTOBEND_DECAY: return "Auto-bend decay";
+			case F_ACV1_DEST: return "Aux CV 1 destination";
+			case F_ACV1_AMOUNT: return "Aux CV 1 amount";
+			case F_ACV2_DEST: return "Aux CV 2 destination";
+			case F_ACV2_AMOUNT: return "Aux CV 2 amount";
+			case F_ACV3_DEST: return "Aux CV 3 destination";
+			case F_ACV3_AMOUNT: return "Aux CV 3 amount";
+			case F_F1CV_AMT: return "Filter 1 CV amount";
+			case F_DRIVECV_AMT: return "Drive CV amount";
+			case F_WAVECV_AMT: return "Wave CV amount";
+			case F_PAN: return "Pan";
+			case F_CHORUS_SEND: return "Chorus send";
+			case F_DELAY_SEND: return "Delay send";
+			case F_REVERB_SEND: return "Reverb send";
+			default: break;
+		}
+		if (kind == 1) return string::f("Editor selector %d (not applicable)", slot);
+		return string::f("Editor control %d (not applicable)", slot);
+	}
 	struct EditorKnobQuantity : ParamQuantity {
 		int slot = 1;
+		std::string getLabel() override {
+			auto* m = dynamic_cast<AmazerQuad*>(module);
+			if (!m) return string::f("Editor control %d", slot);
+			int f = m->poolField(m->curSection, 0, slot);
+			return aqFieldLabel(f, 0, slot);
+		}
 		std::string getDisplayValueString() override {
 			auto* m = dynamic_cast<AmazerQuad*>(module);
 			if (!m) return "Not applicable";
@@ -573,6 +654,12 @@ struct AmazerQuad : Module {
 	};
 	struct EditorSelectQuantity : ParamQuantity {
 		int slot = 1;
+		std::string getLabel() override {
+			auto* m = dynamic_cast<AmazerQuad*>(module);
+			if (!m) return string::f("Editor selector %d", slot);
+			int f = m->poolField(m->curSection, 1, slot);
+			return aqFieldLabel(f, 1, slot);
+		}
 		std::string getDisplayValueString() override {
 			auto* m = dynamic_cast<AmazerQuad*>(module);
 			if (!m) return "Not applicable";
