@@ -513,7 +513,7 @@ struct AmazerQuad : Module {
 			case F_CHORUS_SEND: return "Chorus Send";
 			case F_DELAY_SEND: return "Delay Send";
 			case F_REVERB_SEND: return "Reverb Send";
-			default: return "Not applicable";
+			default: return "Unused";
 		}
 	}
 
@@ -617,13 +617,14 @@ struct AmazerQuad : Module {
 		}
 		std::string getDisplayValueString() override {
 			auto* m = dynamic_cast<AmazerQuad*>(module);
-			if (!m) return "Not applicable";
+			if (!m) return "Unused";
 			int f = m->poolField(m->curSection, 0, slot);
-			if (f < 0) return "Not applicable";
+			if (f < 0) return "Unused";
 			int v = m->curVoice < 4 ? m->curVoice : 0;
-			float val = m->effField[v][f];
-			if ((f == F_TUNE || f == F_PW || f == F_PWM_RATE) && m->curSection < 2)
-				val = getValue();
+			int oscIdx = m->curSection == 1 ? 1 : 0;
+			float val = m->getField(v, f, oscIdx);
+			// keep editor param as source of truth while editing
+			val = getValue();
 			if (f == F_TUNE) return string::f("%.0f semitones", (double) std::round(val * 48.f - 24.f));
 			if (f == F_FINE) return string::f("%.0f cents", (double) std::round(val * 200.f - 100.f));
 			if (f == F_DETUNE) return string::f("%.0f Hz", (double) std::round(val * 200.f - 100.f));
@@ -651,6 +652,42 @@ struct AmazerQuad : Module {
 			}
 			return string::f("%.0f%%", (double) std::round(aqClamp01(val) * 100.f));
 		}
+		void setDisplayValueString(std::string s) override {
+			auto* m = dynamic_cast<AmazerQuad*>(module);
+			if (!m) return;
+			int f = m->poolField(m->curSection, 0, slot);
+			if (f < 0) return;
+			float v = 0.f;
+			if (!aqParseFloat(s, &v)) return;
+			float norm = getValue();
+			if (f == F_TUNE) norm = (aqClampf(v, -24.f, 24.f) + 24.f) / 48.f;
+			else if (f == F_FINE) norm = (aqClampf(v, -100.f, 100.f) + 100.f) / 200.f;
+			else if (f == F_DETUNE) norm = (aqClampf(v, -100.f, 100.f) + 100.f) / 200.f;
+			else if (AmazerQuad::fieldIsLogFreq(f)) {
+				float hz = aqClampf(v, 20.f, 12000.f);
+				norm = std::log(hz / 20.f) / std::log(12000.f / 20.f);
+			} else if (AmazerQuad::fieldIsLogTime(f)) {
+				float sec = v > 10.f ? (v / 1000.f) : v; // accept ms or seconds
+				norm = aqTimeFrac(aqClampf(sec, 0.001f, 10.f));
+			} else if (AmazerQuad::fieldIsLogRate(f)) {
+				float mn, mx; AmazerQuad::fieldRateRange(f, mn, mx);
+				norm = aqLogFrac(aqClampf(v, mn, mx), mn, mx);
+			} else if (f == F_LFO1_FADE || f == F_LFO2_FADE) {
+				float sec = v > 30.f ? (v / 1000.f) : v;
+				norm = aqLogFrac(aqClampf(sec, 0.001f, 30.f), 0.001f, 30.f);
+			} else if (f == F_PAN || f == F_ENV1_AMOUNT || f == F_ENV2_AMOUNT || f == F_LFO1_AMOUNT || f == F_LFO2_AMOUNT ||
+				f == F_ACV1_AMOUNT || f == F_ACV2_AMOUNT || f == F_ACV3_AMOUNT || f == F_F1CV_AMT || f == F_DRIVECV_AMT ||
+				f == F_WAVECV_AMT || f == F_AUTOBEND_DEPTH) {
+				// accept -100..100 or 0..100 as percent
+				if (v > 1.f || v < -1.f) v = aqClampf(v, -100.f, 100.f) / 100.f;
+				norm = (aqClampf(v, -1.f, 1.f) + 1.f) * 0.5f;
+			} else {
+				// percent 0..100 or normalized 0..1
+				if (v > 1.f) v = v / 100.f;
+				norm = aqClamp01(v);
+			}
+			setValue(aqClamp01(norm));
+		}
 	};
 	struct EditorSelectQuantity : ParamQuantity {
 		int slot = 1;
@@ -662,9 +699,9 @@ struct AmazerQuad : Module {
 		}
 		std::string getDisplayValueString() override {
 			auto* m = dynamic_cast<AmazerQuad*>(module);
-			if (!m) return "Not applicable";
+			if (!m) return "Unused";
 			int f = m->poolField(m->curSection, 1, slot);
-			if (f < 0) return "Not applicable";
+			if (f < 0) return "Unused";
 			int v = aqClampi((int) std::round(getValue()), 0, 64);
 			const char* lab = nullptr;
 			if (f == F_WAVE) lab = AQ_WAVE_LABELS[aqClampi(v, 0, 4)];
@@ -673,7 +710,7 @@ struct AmazerQuad : Module {
 			else if (f == F_LFO1_WAVE || f == F_LFO2_WAVE) lab = AQ_LFO_WAVE_LABELS[aqClampi(v, 0, 7)];
 			else if (f == F_ENV1_DEST || f == F_ENV2_DEST || f == F_LFO1_DEST || f == F_LFO2_DEST) lab = AQ_DEST_LABELS[aqClampi(v, 0, 15)];
 			else if (f == F_ACV1_DEST || f == F_ACV2_DEST || f == F_ACV3_DEST) lab = AQ_CVDEST_LABELS[aqClampi(v, 0, 23)];
-			return lab ? lab : "Not applicable";
+			return lab ? lab : "Unused";
 		}
 		void setDisplayValueString(std::string s) override {
 			auto* m = dynamic_cast<AmazerQuad*>(module);
@@ -921,17 +958,18 @@ struct AmazerQuad : Module {
 
 	void updatePoolNames() {
 		std::string prefix = curVoice < 4 ? string::f("Voice %d ", curVoice + 1) : "All Voices ";
+		std::string sec = AQ_SECTION_LABELS[aqClampi(curSection, 0, 11)];
 		for (int k = 1; k <= 7; k++) {
 			int f = poolField(curSection, 0, k);
-			paramQuantities[EDITOR_KNOB_1_PARAM + k - 1]->name = f < 0 ? "Not applicable" : prefix + fieldBaseName(f, curSection);
+			paramQuantities[EDITOR_KNOB_1_PARAM + k - 1]->name = f < 0 ? (sec + " unused control " + std::to_string(k)) : (prefix + fieldBaseName(f, curSection));
 		}
 		for (int k = 1; k <= 3; k++) {
 			int f = poolField(curSection, 1, k);
-			paramQuantities[EDITOR_SELECT_1_PARAM + k - 1]->name = f < 0 ? "Not applicable" : prefix + fieldBaseName(f, curSection);
+			paramQuantities[EDITOR_SELECT_1_PARAM + k - 1]->name = f < 0 ? (sec + " unused selector " + std::to_string(k)) : (prefix + fieldBaseName(f, curSection));
 		}
 		{
 			int f = poolField(curSection, 2, 1);
-			paramQuantities[EDITOR_SWITCH_1_PARAM]->name = f < 0 ? "Not applicable" : prefix + fieldBaseName(f, curSection);
+			paramQuantities[EDITOR_SWITCH_1_PARAM]->name = f < 0 ? (sec + " unused switch") : (prefix + fieldBaseName(f, curSection));
 		}
 	}
 
@@ -950,6 +988,7 @@ struct AmazerQuad : Module {
 			curVoice = v;
 			curSection = sec;
 			loadPool(v < 4 ? v : 0, sec);
+			updatePoolNames();
 			lastVoice = v;
 			lastSection = sec;
 		} else {
@@ -1226,7 +1265,7 @@ struct AmazerQuad : Module {
 			case 4: {
 				float c = segInc(rS, sr);
 				level += (0.f - level) * c;
-				if (++e.seg >= segSamples(rS, sr) || level <= 0.001f) { level = 0.f; e.stage = 0; e.seg = 0; }
+				if (level <= 0.00001f) { level = 0.f; e.stage = 0; e.seg = 0; }
 				break;
 			}
 			default: level = 0.f; break;
@@ -1240,14 +1279,10 @@ struct AmazerQuad : Module {
 		f = aqClampf((float) f, 0.f, 1.f);
 		double k = (double) aqClamp01(res01) * 4.0;
 		double x = (double) aqSan(in) - k * (double) st.f1s[3];
-		double s0 = std::tanh(x);
-		st.f1s[0] += (float) (f * (s0 - st.f1s[0]));
-		double s1 = std::tanh((double) st.f1s[1]);
-		st.f1s[1] += (float) (f * (s1 - st.f1s[1]));
-		double s2 = std::tanh((double) st.f1s[2]);
-		st.f1s[2] += (float) (f * (s2 - st.f1s[2]));
-		double s3 = std::tanh((double) st.f1s[3]);
-		st.f1s[3] += (float) (f * (s3 - st.f1s[3]));
+		st.f1s[0] += (float) (f * (std::tanh(x) - (double) st.f1s[0]));
+		st.f1s[1] += (float) (f * ((double) st.f1s[0] - (double) st.f1s[1]));
+		st.f1s[2] += (float) (f * ((double) st.f1s[1] - (double) st.f1s[2]));
+		st.f1s[3] += (float) (f * ((double) st.f1s[2] - (double) st.f1s[3]));
 		float out = aqSan(st.f1s[3]);
 		st.f1OutPrev = out;
 		return out;
@@ -1255,23 +1290,27 @@ struct AmazerQuad : Module {
 
 	float svfStep(VoiceState& st, float in, float hz, float res01, float sr, int mode) {
 		double f = 2.0 * std::sin(3.14159265359 * (double) aqClampf(hz, 1.f, sr * 0.45f) / (double) sr);
-		f = aqClampf((float) f, 0.f, 1.f);
+		f = aqClampf((float) f, 0.f, 0.99f);
 		double q = aqClampf(1.f - res01 * 0.95f, 0.05, 1.0);
-		double t = (double) aqSan(in) - q * (double) st.svfBand;
-		st.svfLow += (float) (f * t);
-		double high = t - (double) st.svfBand;
-		st.svfBand += (float) (f * high);
-		double lp = st.svfLow, bp = st.svfBand, hp = high;
-		st.hp1State += (float) (f * ((double) aqSan(in) - (double) st.hp1State));
-		double hp1 = (double) aqSan(in) - (double) st.hp1State;
+		double x = (double) aqSan(in);
+		double low = (double) st.svfLow + f * (double) st.svfBand;
+		double high = x - low - q * (double) st.svfBand;
+		double band = (double) st.svfBand + f * high;
+		double notch = high + low;
+		double peak = low - high;
+		st.svfLow = (float) aqSan(low);
+		st.svfBand = (float) aqSan(band);
+		st.hp1State += (float) (f * (x - (double) st.hp1State));
+		st.hp1State = aqSan(st.hp1State);
+		double hp1 = x - (double) st.hp1State;
 		float out = 0.f;
 		switch (mode) {
-			case 1: out = (float) (bp * 2.0); break;
+			case 1: out = (float) (band * 2.0); break;
 			case 2: out = (float) hp1; break;
-			case 3: out = (float) hp; break;
-			case 4: out = (float) (lp + hp); break;
-			case 5: out = (float) (lp + bp * (double) aqClamp01(res01) * 2.0); break;
-			default: out = (float) lp; break;
+			case 3: out = (float) high; break;
+			case 4: out = (float) notch; break;
+			case 5: out = (float) peak; break;
+			default: out = (float) low; break;
 		}
 		return aqSan(out);
 	}
@@ -1279,16 +1318,13 @@ struct AmazerQuad : Module {
 	float oscWaveValue(int wave, float p, float dt, float pw, float fdbk, VoiceState& st, int oscIdx) {
 		float m = aqClamp01(pw);
 		switch (wave) {
-			case 0: { // Saw morph saw -> triangle -> sine
+			case 0: { // Saw: default (mid PW) is a real saw; upper PW morphs saw -> sine
 				float saw = aqSawBlepped(p, dt);
-				float tri = aqTri(p);
 				float sine = aqSineStart(p);
-				if (m < 0.5f) {
-					float a = m * 2.f;
-					return saw * (1.f - a) + tri * a;
-				}
+				if (m <= 0.5f)
+					return saw;
 				float a = (m - 0.5f) * 2.f;
-				return tri * (1.f - a) + sine * a;
+				return saw * (1.f - a) + sine * a;
 			}
 			case 1: { // Transistor Pulse: blepped square softened by one-pole
 				float duty = 0.05f + 0.9f * m;
@@ -1300,10 +1336,13 @@ struct AmazerQuad : Module {
 				float duty = 0.05f + 0.9f * m;
 				return aqSquareBlepped(p, dt, duty);
 			}
-			case 3: { // Triangle morph triangle -> sine
+			case 3: { // Triangle: default (mid PW) is a real triangle; upper PW morphs triangle -> sine
 				float tri = aqTri(p);
 				float sine = aqSineStart(p);
-				return tri * (1.f - m) + sine * m;
+				if (m <= 0.5f)
+					return tri;
+				float a = (m - 0.5f) * 2.f;
+				return tri * (1.f - a) + sine * a;
 			}
 			default: return fdbk; // FDBK
 		}
@@ -1475,6 +1514,12 @@ struct AmazerQuad : Module {
 				st.noiseEnv.trigger();
 				st.autobendVal = 1.f;
 				st.lfoFadeMul[0] = st.lfoFadeMul[1] = 0.f;
+				// Reset filter state on retrigger to avoid stale-state pops/clicks.
+				st.f1s[0] = st.f1s[1] = st.f1s[2] = st.f1s[3] = 0.f;
+				st.f1OutPrev = 0.f;
+				st.svfLow = 0.f;
+				st.svfBand = 0.f;
+				st.hp1State = 0.f;
 			}
 
 			// Assignable CV contributions (destinations 0..23).
@@ -1635,7 +1680,7 @@ struct AmazerQuad : Module {
 			effField[v][F_F2_RES] = f2Res;
 			float f2Out = svfStep(st, drvOut, f2Hz, f2Res, sr, aqClampi(S.f2Mode, 0, 5));
 			float ampMult = aqClamp01(1.f + destSum[11]);
-			float sig = aqSan(f2Out * ampLev * ampMult);
+			float sig = aqSan(f2Out * ampLev * ampMult * 5.f);
 			float panEff = aqClamp01(S.pan + destSum[12]);
 			effField[v][F_PAN] = panEff;
 			float panVal = panEff * 2.f - 1.f;
