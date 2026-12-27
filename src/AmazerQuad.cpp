@@ -10,6 +10,24 @@
 #include <string>
 #include <vector>
 
+// Standard module-menu shortcut fallback for keyboard/RackAccess users.
+// RackAccess normally handles Command+Enter (Control+Enter on macOS); if its
+// key hook is inactive or throws while building a menu, Rack's own key
+// dispatch reaches the module widget and opens the same context menu.
+static bool warriorIsModuleMenuKey(int key, int mods, int action) {
+	if (action != GLFW_PRESS || (key != GLFW_KEY_ENTER && key != GLFW_KEY_KP_ENTER))
+		return false;
+	int m = mods & RACK_MOD_MASK;
+	if (m == RACK_MOD_CTRL)
+		return true;
+#if defined ARCH_MAC
+	if (m == GLFW_MOD_CONTROL)
+		return true;
+#endif
+	return false;
+}
+
+
 // AmazerQuad (Warrior Audio Labs): four-voice analog-style synthesizer
 // modelling the Analog Four MK1 voice architecture (sound generation
 // only). Focused editor: master strip + Voice/Section selectors drive a
@@ -1831,7 +1849,25 @@ struct AmazerQuadWidget : ModuleWidget {
 			m->updatePoolNames();
 	}
 
-	void appendContextMenu(Menu* menu) override {
+		void onSelectKey(const SelectKeyEvent& e) override {
+		if (warriorIsModuleMenuKey(e.key, e.mods, e.action)) {
+			createContextMenu();
+			e.consume(this);
+			return;
+		}
+		ModuleWidget::onSelectKey(e);
+	}
+	void onHoverKey(const HoverKeyEvent& e) override {
+		if (warriorIsModuleMenuKey(e.key, e.mods, e.action)) {
+			createContextMenu();
+			e.consume(this);
+			return;
+		}
+		ModuleWidget::onHoverKey(e);
+	}
+
+void appendContextMenu(Menu* menu) override {
+	try {
 		auto* m = dynamic_cast<AmazerQuad*>(module);
 		if (!m)
 			return;
@@ -1874,7 +1910,10 @@ struct AmazerQuadWidget : ModuleWidget {
 			std::lock_guard<std::recursive_mutex> l(m->dataMutex);
 			m->loadPool(m->curVoice < 4 ? m->curVoice : 0, m->curSection);
 		}));
+		} catch (...) {
+		// Never throw into Rack menu building (RackAccess catches exceptions).
 	}
+}
 };
 
 Model* modelAmazerQuad = createModel<AmazerQuad, AmazerQuadWidget>("AmazerQuad");
